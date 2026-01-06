@@ -1,19 +1,12 @@
 import { useState } from 'react';
-import { LogOut, Menu, X } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import { Button } from './ui/button';
 import { ThemeToggle } from './ui/theme-toggle';
-import { useAuth } from '@/contexts/AuthContext';
 import { useNavigate } from 'react-router-dom';
 
 export function Header() {
-  const { logout } = useAuth();
   const navigate = useNavigate();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-
-  const handleLogout = () => {
-    logout();
-    navigate('/login');
-  };
 
   const handleNavClick = (sectionId: string) => {
     const element = document.getElementById(sectionId);
@@ -94,16 +87,6 @@ export function Header() {
             ) : (
               <Menu className="h-5 w-5" />
             )}
-          </Button>
-
-          {/* Logout Button */}
-          <Button
-            variant="ghost"
-            size="icon"
-            onClick={handleLogout}
-            className="text-gray-700 hover:text-red-600"
-          >
-            <LogOut className="h-5 w-5" />
           </Button>
         </div>
       </div>
